@@ -1,0 +1,462 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "ActVox",
+    "version": "1.0.0",
+    "description": "Read-only ActVox workspace actions for Google Cloud Integration Connectors."
+  },
+  "servers": [
+    {
+      "url": "https://api.actvox.com"
+    }
+  ],
+  "paths": {
+    "/api/v1/workspaces/{workspaceId}/artifacts": {
+      "get": {
+        "operationId": "listArtifacts",
+        "summary": "List workspace artifacts",
+        "description": "List ActVox workspace artifacts. Use nextCursor to request the next page.",
+        "parameters": [
+          {
+            "name": "workspaceId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          {
+            "name": "kind",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/ArtifactKind"
+            }
+          },
+          {
+            "name": "externalId",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "archived",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "updatedAfter",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [
+          {
+            "actvoxAuthorization": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Normalized artifact page",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "schemaVersion",
+                    "ok",
+                    "requestId",
+                    "data",
+                    "warnings"
+                  ],
+                  "properties": {
+                    "schemaVersion": {
+                      "type": "string",
+                      "enum": [
+                        "1"
+                      ]
+                    },
+                    "ok": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "requestId": {
+                      "type": "string"
+                    },
+                    "workspaceId": {
+                      "type": "string"
+                    },
+                    "data": {
+                      "type": "object",
+                      "required": [
+                        "artifacts"
+                      ],
+                      "properties": {
+                        "artifacts": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/ArtifactRef"
+                          }
+                        },
+                        "nextCursor": {
+                          "type": "string"
+                        },
+                        "hasMore": {
+                          "type": "boolean"
+                        }
+                      }
+                    },
+                    "warnings": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request parameters are invalid."
+          },
+          "401": {
+            "description": "The ActVox credential is missing or invalid."
+          },
+          "403": {
+            "description": "The ActVox credential lacks the required permissions."
+          },
+          "404": {
+            "description": "The workspace or artifact could not be found."
+          },
+          "429": {
+            "description": "The ActVox API rate limit was reached."
+          }
+        }
+      }
+    },
+    "/api/v1/workspaces/{workspaceId}/artifacts/{kind}/{artifactId}": {
+      "get": {
+        "operationId": "getArtifact",
+        "summary": "Read an artifact",
+        "description": "Read an ActVox artifact. Set view to markdown for page text.",
+        "parameters": [
+          {
+            "name": "workspaceId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          {
+            "name": "kind",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/ArtifactKind"
+            }
+          },
+          {
+            "name": "artifactId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "description": "content_page.cursor from the previous bounded read, unchanged. Reads the next piece; 409 artifact_diverged when the body changed since.",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          {
+            "name": "maxChars",
+            "in": "query",
+            "required": false,
+            "description": "Read the body bounded: at most this many serialized characters per response (a base64 run of 64+ characters counts 1.75x, as it costs about a token a character). Default 32000 when cursor or view is given; the whole body when none of them is.",
+            "schema": {
+              "type": "integer",
+              "minimum": 2000,
+              "maximum": 1000000
+            }
+          },
+          {
+            "name": "view",
+            "in": "query",
+            "required": false,
+            "description": "For page text, select markdown.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "full",
+                "outline",
+                "markdown"
+              ]
+            }
+          }
+        ],
+        "security": [
+          {
+            "actvoxAuthorization": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Artifact with content and concurrency metadata",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "schemaVersion",
+                    "ok",
+                    "requestId",
+                    "data",
+                    "warnings"
+                  ],
+                  "properties": {
+                    "schemaVersion": {
+                      "type": "string",
+                      "enum": [
+                        "1"
+                      ]
+                    },
+                    "ok": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "requestId": {
+                      "type": "string"
+                    },
+                    "workspaceId": {
+                      "type": "string"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        },
+                        "kind": {
+                          "$ref": "#/components/schemas/ArtifactKind"
+                        },
+                        "workspaceId": {
+                          "type": "string"
+                        },
+                        "externalId": {
+                          "type": "string"
+                        },
+                        "title": {
+                          "type": "string"
+                        },
+                        "version": {
+                          "type": "integer",
+                          "minimum": 1
+                        },
+                        "contentHash": {
+                          "type": "string"
+                        },
+                        "etag": {
+                          "type": "string"
+                        },
+                        "workspaceUrl": {
+                          "type": "string",
+                          "format": "uri"
+                        },
+                        "createdAt": {
+                          "type": "string",
+                          "format": "date-time"
+                        },
+                        "updatedAt": {
+                          "type": "string",
+                          "format": "date-time"
+                        },
+                        "archivedAt": {
+                          "type": "string",
+                          "format": "date-time"
+                        },
+                        "parentId": {
+                          "type": "string",
+                          "description": "For database_row artifacts: the parent database id."
+                        },
+                        "markdown": {
+                          "type": "string"
+                        },
+                        "content_page": {
+                          "type": "object",
+                          "properties": {
+                            "cursor": {
+                              "type": "string",
+                              "nullable": true
+                            },
+                            "truncated": {
+                              "type": "boolean"
+                            }
+                          }
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "kind",
+                        "workspaceId",
+                        "title",
+                        "version",
+                        "contentHash",
+                        "etag",
+                        "workspaceUrl",
+                        "createdAt",
+                        "updatedAt"
+                      ]
+                    },
+                    "warnings": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request parameters are invalid."
+          },
+          "401": {
+            "description": "The ActVox credential is missing or invalid."
+          },
+          "403": {
+            "description": "The ActVox credential lacks the required permissions."
+          },
+          "404": {
+            "description": "The workspace or artifact could not be found."
+          },
+          "409": {
+            "description": "The artifact changed since the previous page was read."
+          },
+          "429": {
+            "description": "The ActVox API rate limit was reached."
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "actvoxAuthorization": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "Authorization",
+        "description": "Use the entire header value, including the Bearer prefix, as the Secret Manager secret value."
+      }
+    },
+    "schemas": {
+      "ArtifactKind": {
+        "type": "string",
+        "enum": [
+          "page",
+          "database",
+          "database_row",
+          "whiteboard",
+          "generated_artifact"
+        ]
+      },
+      "ArtifactRef": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/ArtifactKind"
+          },
+          "workspaceId": {
+            "type": "string"
+          },
+          "externalId": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "contentHash": {
+            "type": "string"
+          },
+          "etag": {
+            "type": "string"
+          },
+          "workspaceUrl": {
+            "type": "string",
+            "format": "uri"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "archivedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "parentId": {
+            "type": "string",
+            "description": "For database_row artifacts: the parent database id."
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "workspaceId",
+          "title",
+          "version",
+          "contentHash",
+          "etag",
+          "workspaceUrl",
+          "createdAt",
+          "updatedAt"
+        ]
+      }
+    }
+  }
+}
