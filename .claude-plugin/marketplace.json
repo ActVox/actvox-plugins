@@ -1,0 +1,17 @@
+{
+  "name": "actvox",
+  "owner": {
+    "name": "ActVox",
+    "email": "support@actvox.com"
+  },
+  "metadata": {
+    "description": "ActVox plugins for Claude: connect to a shared ActVox workspace."
+  },
+  "plugins": [
+    {
+      "name": "actvox",
+      "source": "./claude",
+      "description": "Read and update a shared ActVox workspace from Claude: pages, tables, comments, files and assigned tasks."
+    }
+  ]
+}
