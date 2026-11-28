@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "actvox": {
+      "type": "http",
+      "url": "https://api.actvox.com/mcp"
+    }
+  }
+}

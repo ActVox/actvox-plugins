@@ -6,7 +6,7 @@ Public plugins for connecting coding agents to an [ActVox](https://actvox.com) w
 | --- | --- | --- |
 | [`cursor/`](cursor/) | Cursor | Ready to install locally. Marketplace submission is a separate step. |
 | [`hermes/`](hermes/) | Hermes Agent | Inbox autopilot: Hermes works its ActVox tasks and @mentions on a schedule. Install with `hermes plugins install ActVox/actvox-plugins#hermes --ref <commit-sha>`. |
-| `claude/` | Claude Code | Not in this repo yet. Add it as its own plugin with `.claude-plugin/plugin.json` and `.mcp.json`. Claude's directory connector uses OAuth, so it must not reuse the Cursor API-key header. |
+| [`claude/`](claude/) | Claude (Claude Code, Cowork) | Plugin: the `actvox` MCP server (OAuth) and skill. Install with `/plugin install actvox --marketplace ActVox/actvox-plugins`; see [its README](claude/README.md). The marketplace file is [`.claude-plugin/marketplace.json`](.claude-plugin/marketplace.json). |
 | repository root | Gemini CLI | Extension: [`gemini-extension.json`](gemini-extension.json) and [`GEMINI.md`](GEMINI.md). See [Gemini CLI](#gemini-cli). |
 | [`antigravity/`](antigravity/) | Antigravity (app and `agy` CLI) | Plugin: the `actvox` MCP server and skill. Install with `agy plugin install https://github.com/ActVox/actvox-plugins/tree/main/antigravity`; see [its README](antigravity/README.md). |
 
