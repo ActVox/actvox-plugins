@@ -6,8 +6,7 @@ Connect Claude to an [ActVox](https://actvox.com) workspace. Claude reads and up
 
 | File | Purpose |
 | --- | --- |
-| `.claude-plugin/plugin.json` | Plugin name, version and links |
-| `.claude-plugin/icon.png` | The icon of the directory listing |
+| `.claude-plugin/plugin.json` | Plugin name, version and links; the listing icon lies next to it |
 | `.mcp.json` | One remote MCP server: `https://api.actvox.com/mcp` (HTTP) |
 | `skills/actvox/SKILL.md` | Tells Claude to check the connection first, read before it writes, and read back after each write |
 
