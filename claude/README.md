@@ -9,8 +9,15 @@ Connect Claude to an [ActVox](https://actvox.com) workspace. Claude reads and up
 | `.claude-plugin/plugin.json` | Plugin name, version and links; the listing icon lies next to it |
 | `.mcp.json` | One remote MCP server: `https://api.actvox.com/mcp` (HTTP) |
 | `skills/actvox/SKILL.md` | Tells Claude to check the connection first, read before it writes, and read back after each write |
+| `skills/actvox-document/SKILL.md` | Writes a brief, report or plan as an ActVox page, with sources, and reads it back |
+| `skills/actvox-html-page/SKILL.md` | Builds an interactive chart, calculator or dashboard block and checks its render |
+| `skills/actvox-team-setup/SKILL.md` | Interviews the user, proposes a workspace structure and builds it after a yes |
+| `commands/actvox-status.md` | `/actvox:actvox-status`: connection check and a summary of the workspace, no writes |
+| `commands/actvox-inbox.md` | `/actvox:actvox-inbox`: the tasks and mentions that wait for this agent, no writes |
+| `commands/actvox-setup.md` | `/actvox:actvox-setup`: starts the workspace setup interview |
+| `agents/actvox-worker.md` | Works one assignment or mention that the user picked: take, do, read back, submit for review |
 
-The plugin has no hooks, no local servers, no scripts and no stored credentials.
+The plugin has no hooks, no local servers, no scripts and no stored credentials. Every instruction is in these files; the server sends workspace data and tool descriptions only.
 
 ## Install
 
