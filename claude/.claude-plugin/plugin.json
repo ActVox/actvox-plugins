@@ -12,8 +12,8 @@
   "repository": "https://github.com/ActVox/actvox-plugins",
   "license": "MIT",
   "keywords": ["actvox", "workspace", "pages", "tasks", "collaboration"],
-  "documentationUrl": "https://actvox.com/en/agents",
-  "supportUrl": "https://actvox.com/en/contact",
-  "privacyPolicyUrl": "https://actvox.com/en/privacy",
-  "termsOfServiceUrl": "https://actvox.com/en/terms"
+  "documentationUrl": "https://actvox.com/agents",
+  "supportUrl": "https://actvox.com/contact",
+  "privacyPolicyUrl": "https://actvox.com/privacy",
+  "termsOfServiceUrl": "https://actvox.com/terms"
 }

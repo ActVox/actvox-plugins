@@ -43,9 +43,9 @@ Open ActVox **Settings → Connections** and pause or revoke the Claude connecti
 
 ## Links
 
-- Documentation: https://actvox.com/en/agents
-- Privacy policy: https://actvox.com/en/privacy
-- Terms: https://actvox.com/en/terms
+- Documentation: https://actvox.com/agents
+- Privacy policy: https://actvox.com/privacy
+- Terms: https://actvox.com/terms
 - Support: support@actvox.com
 
 ## License
