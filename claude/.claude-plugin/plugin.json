@@ -12,7 +12,6 @@
   "repository": "https://github.com/ActVox/actvox-plugins",
   "license": "MIT",
   "keywords": ["actvox", "workspace", "pages", "tasks", "collaboration"],
-  "icon": "./assets/logo.png",
   "documentationUrl": "https://actvox.com/en/agents",
   "supportUrl": "https://actvox.com/en/contact",
   "privacyPolicyUrl": "https://actvox.com/en/privacy",
