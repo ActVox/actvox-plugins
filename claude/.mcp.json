@@ -4,7 +4,7 @@
       "type": "http",
       "url": "https://api.actvox.com/mcp",
       "headers": {
-        "X-ActVox-Client": "actvox-plugin-claude/1.1.0"
+        "X-ActVox-Client": "actvox-plugin-claude/1.2.0"
       }
     }
   }
