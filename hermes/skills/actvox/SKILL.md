@@ -19,6 +19,9 @@ for the inbox gate. Do not use it for writes.
 
 1. Call `doctor`. If it fails, tell the person the ActVox connection is not ready and stop.
    The person can run `/actvox status` to see the fix. Do not invent a workspace id.
+   `doctor` returns `plugins.hermes.latest`. `/actvox status` compares it with this plugin's
+   version and prints the update command when a newer plugin exists. If it does, tell the
+   person once. Then continue: the old plugin still works.
 2. Call `capabilities`. Use only the tools it allows.
 3. For how to organize pages, databases, whiteboards and tasks, call `get_guide` with skill
    `actvox-workspace-operator` and path `SKILL.md`. Follow that guide. When it names another
