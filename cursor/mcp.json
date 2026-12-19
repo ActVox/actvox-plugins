@@ -3,7 +3,8 @@
     "actvox": {
       "url": "https://api.actvox.com/mcp",
       "headers": {
-        "Authorization": "Bearer ${ACTVOX_API_KEY}"
+        "Authorization": "Bearer ${ACTVOX_API_KEY}",
+        "X-ActVox-Client": "actvox-plugin-cursor/1.1.0"
       }
     }
   }
