@@ -100,6 +100,27 @@ class TestCommand:
         assert "connected to https://api.actvox.com" in reply
         assert "Team: @hermes · read,write · takes tasks" in reply
 
+    def test_status_names_a_newer_plugin(self):
+        local = inbox.plugin_version()
+        assert local is not None
+        major, minor, patch = (int(part) for part in local.split("."))
+        newer = f"{major}.{minor}.{patch + 1}"
+        doctor = ok({"ok": True, "apiUrl": "https://api.actvox.com", "plugins": {"hermes": {"latest": newer}}})
+        reply = inbox.make_command(FakeCtx({"doctor": doctor}))("status")
+        assert f"ActVox plugin {local} is outdated; the latest is {newer}. Update: {inbox.PLUGIN_UPDATE}" in reply
+
+    def test_status_is_quiet_when_the_plugin_is_current_or_the_answer_is_odd(self):
+        local = inbox.plugin_version()
+        for plugins in ({"hermes": {"latest": local}}, {"hermes": {"latest": "0.0.1"}}, {"hermes": {"latest": "next"}}, [], None):
+            doctor = ok({"ok": True, "apiUrl": "https://api.actvox.com", "plugins": plugins})
+            assert "outdated" not in inbox.make_command(FakeCtx({"doctor": doctor}))("status")
+
+    def test_plugin_version_reads_plugin_yaml(self, tmp_path):
+        manifest = tmp_path / "plugin.yaml"
+        manifest.write_text('name: actvox\nversion: "2.3.4"\n', encoding="utf-8")
+        assert inbox.plugin_version(manifest) == "2.3.4"
+        assert inbox.plugin_version(tmp_path / "missing.yaml") is None
+
     def test_missing_allowlist_names_the_config_key(self):
         reply = inbox.make_command(FakeCtx(raises=PermissionError("no")))("status")
         assert "plugins.entries.actvox.mcp_allowlist" in reply
