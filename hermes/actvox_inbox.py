@@ -6,7 +6,9 @@ sign-in. It is read-only: no claim, reply or acknowledgment.
 from __future__ import annotations
 
 import json
+import re
 import time
+from pathlib import Path
 from typing import Any, Callable, Optional
 
 try:  # loaded as the plugin package by Hermes
@@ -22,6 +24,37 @@ MCP_LOGIN = "hermes mcp login actvox"
 ALLOWLIST_FIX = "hermes config set plugins.entries.actvox.mcp_allowlist '[\"actvox\"]'"
 MCP_FIX = f"{MCP_ADD}, then {MCP_LOGIN}, then /reload-mcp"
 WORKER_SKILL = "actvox:actvox-inbox"
+PLUGIN_MANIFEST = Path(__file__).resolve().parent / "plugin.yaml"
+PLUGIN_UPDATE = ("hermes plugins update actvox; a pinned install: hermes plugins install "
+                 "ActVox/actvox-plugins#hermes --force --ref COMMIT, with COMMIT the newest commit at "
+                 "https://github.com/ActVox/actvox-plugins/commits/main/hermes")
+
+
+def plugin_version(manifest: Path = PLUGIN_MANIFEST) -> Optional[str]:
+    """This plugin's own version, from plugin.yaml; None if it cannot be read."""
+    try:
+        text = manifest.read_text(encoding="utf-8")
+    except OSError:
+        return None
+    match = re.search(r'^version:\s*"?(\d+\.\d+\.\d+)"?\s*$', text, re.MULTILINE)
+    return match.group(1) if match else None
+
+
+def _semver(value: str) -> tuple[int, int, int]:
+    major, minor, patch = (int(part) for part in value.split("."))
+    return major, minor, patch
+
+
+def plugin_update_line(data: dict[str, Any], local: Optional[str]) -> Optional[str]:
+    """One line when `doctor` names a newer Hermes plugin than this one (owner, 2026-12-19)."""
+    plugins = data.get("plugins")
+    entry = plugins.get("hermes") if isinstance(plugins, dict) else None
+    latest = entry.get("latest") if isinstance(entry, dict) else None
+    if not local or not isinstance(latest, str) or not re.fullmatch(r"\d+\.\d+\.\d+", latest):
+        return None
+    if _semver(latest) <= _semver(local):
+        return None
+    return f"  ActVox plugin {local} is outdated; the latest is {latest}. Update: {PLUGIN_UPDATE}"
 
 
 def mcp_data(envelope: Any) -> Optional[dict[str, Any]]:
@@ -126,6 +159,9 @@ def status_report(ctx: Any) -> str:
         scopes = ",".join(ws.get("scopes") or []) or "none"
         tasks = "takes tasks" if ws.get("assignable") else "no tasks"
         lines.append(f"  {ws.get('name', ws.get('workspaceId'))}: @{handle or '?'} · {scopes} · {tasks}")
+    update = plugin_update_line(data, plugin_version())
+    if update:
+        lines.append(update)
     return "\n".join(lines)
 
 
