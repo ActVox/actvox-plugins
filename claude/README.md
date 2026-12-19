@@ -6,10 +6,10 @@ Connect Claude to an [ActVox](https://actvox.com) workspace. Claude reads and up
 
 | File | Purpose |
 | --- | --- |
-| `.claude-plugin/plugin.json` | Plugin name, version, links and icon |
+| `.claude-plugin/plugin.json` | Plugin name, version and links |
+| `.claude-plugin/icon.png` | The icon of the directory listing |
 | `.mcp.json` | One remote MCP server: `https://api.actvox.com/mcp` (HTTP) |
 | `skills/actvox/SKILL.md` | Tells Claude to check the connection first, read before it writes, and read back after each write |
-| `assets/logo.png` | Plugin icon |
 
 The plugin has no hooks, no local servers, no scripts and no stored credentials.
 
@@ -22,7 +22,7 @@ The plugin has no hooks, no local servers, no scripts and no stored credentials.
 ## Sign in
 
 1. Install the plugin.
-2. In Claude Code, run `/mcp` and select `actvox`. In other Claude apps, connect the ActVox connector.
+2. In Claude Code, run `/mcp` and select `actvox`. In other Claude apps, add ActVox from the Claude connectors directory (https://claude.ai/directory/connectors/actvox) and connect it.
 3. Sign in to ActVox in the browser window and approve the access.
 
 Claude uses OAuth 2.0 with PKCE. ActVox never asks you to paste a key into the chat.
