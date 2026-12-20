@@ -4,7 +4,7 @@
   "version": "1.2.0",
   "description": "Read and update a shared ActVox workspace from Claude: pages, tables, comments, files and assigned tasks, with the permissions you grant when you sign in.",
   "author": {
-    "name": "ActVox",
+    "name": "Actvox LLC",
     "email": "support@actvox.com",
     "url": "https://actvox.com"
   },
