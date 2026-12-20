@@ -28,7 +28,7 @@ The plugin has no hooks, no local servers, no scripts and no stored credentials.
 ## Sign in
 
 1. Install the plugin.
-2. In Claude Code, run `/mcp` and select `actvox`. In other Claude apps, add ActVox from the Claude connectors directory (https://claude.ai/directory/connectors/actvox) and connect it.
+2. In Claude Code, run `/mcp` and select `actvox`. In other Claude apps, install the plugin from the Claude plugin directory (https://claude.ai/customize/plugins/id/17048558-8f33-4f13-8424-5f2062efaa64%40anthropic-plugin-directory) and connect ActVox. If the app does not offer plugins, add the connector alone (https://claude.ai/directory/connectors/actvox).
 3. Sign in to ActVox in the browser window and approve the access.
 
 Claude uses OAuth 2.0 with PKCE. ActVox never asks you to paste a key into the chat.
