@@ -18,10 +18,10 @@ Do not use the ActVox CLI or a Python client from this plugin. Those are a diffe
 ## Start
 
 1. Call `doctor`. If it errors, stop and tell the user the ActVox connection is not ready. Do not invent a workspace id.
-2. Call `capabilities`. Use only tools the result marks as allowed.
-3. For how to organize pages, databases, whiteboards, and tasks, call `get_guide` with `skill` `actvox-workspace-operator` and `path` `SKILL.md`. Follow that guide. When it names another file, call `get_guide` again with that path. For an interactive HTML page, call `get_guide` with `skill` `actvox-html-artifact`.
+2. Before the first write, call `capabilities` with `sections` `["capabilities", "powers"]`. Use only tools the result marks as allowed. A read-only request does not need this call: `doctor` already lists the scopes and the workspaces.
+3. Before the first write, also call `get_guide` with `skill` `actvox-workspace-operator` and `path` `SKILL.md`: it says how to organize pages, databases, whiteboards, and tasks. Follow that guide. When it names another file, call `get_guide` again with that path. For an interactive HTML page, call `get_guide` with `skill` `actvox-html-artifact`. A read-only request does not need a guide: Read narrowly, below, is the rule for reads.
 
-`doctor` reports standing pages in `standingPages`. `instructions` is ACTVOX.md and `design` is DESIGN.md. `null` means that page does not exist. Read an existing one with `get_instructions` or `get_design`. Do not create either page just to look around.
+`doctor` reports standing pages in `standingPages`. `instructions` is ACTVOX.md and `design` is DESIGN.md. `null` means that page does not exist. An existing one describes how this workspace is organized. Read it whole once with `get_instructions` or `get_design`, before your first write in a session. On a repeat check, pass `if_none_match`. For a question about the rules, search it like any page (see Read narrowly). Do not create either page just to look around.
 
 ## Writes
 
@@ -35,6 +35,15 @@ When the user asked for a specific change, do that change. When they asked to ex
 
 Archive, share, and publish only when the user asked for that action and `capabilities` allows it.
 
-## Looking around
+## Read narrowly
 
-`get_workspace_tree` lists the workspace. Follow its cursor until the tree is complete, or say the inventory is partial. `search_workspace` finds a known title. Neither call is a reason to create objects.
+Use the smallest read that settles the question. Stop when an untruncated snippet answers it and no later match overrides it.
+
+- **You know the page:** `get_artifact`, always with `compact: true`. First send `terms`: 1 to 5 rare words that the answer must hold, for all questions about that page in one call, without `view`. Need more than the snippet: read the `section` around it with `view: "markdown"`: it takes a heading's text or section id, not the `blockId` of a match. No match: try other words, then list the headings (`view: "outline"`, `headings_only: true`).
+- **You do not know the page:** `search_workspace` with 1 or 2 words, `kinds` and `limit: 5`. If `truncated` is true and the target is not in the results, narrow first: add `tags`, use a rarer word, or add `updated_since`. Then raise `limit` to 15.
+- **A status, an owner, a list:** `list_database_rows` with either `q` or `filters`, plus `fields` and `row_view: "minimal"`. A row holds option ids (`todo`), not the labels that people see (`Backlog`). To report a status, read the labels once from the database: `get_artifact` with `kind: "database"` lists each column's `options` as `id` and `label`. A field that is missing from a row is empty, or its name is wrong. Minimal rows hold no ETag: call `get_database_row` before you patch one. A total: `count_database_rows`.
+- **What changed:** `list_workspace_changes` with `since` and `view: "compact"`.
+
+Look at every match, not only the first: a later section can replace an older one. If a narrow read does not settle the answer, read more. Read a whole page when the user asks about all of it, or before you rewrite it.
+
+`get_workspace_tree` is for an inventory or a setup, not for a lookup. While a `paging.<kind>.nextCursor` is set, call it again with that `kind` and `cursor`, or say the inventory is partial. Folders have no cursor: if `paging.folder.hasMore` is true, call again with a larger `limit_per_root` (at most 500), or say that the folder list is partial.

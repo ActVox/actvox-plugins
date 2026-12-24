@@ -7,7 +7,7 @@ description: Use when the user wants to set up or reorganize an ActVox workspace
 
 ## 1. Read what exists
 
-Call `doctor` and `capabilities`. Pick the workspace with the user and keep its `workspace_id` for every call below. Call `get_workspace_tree`; while a `paging.<kind>.nextCursor` is set, call again with that `kind` and `cursor`. If `doctor` shows ACTVOX.md (`standingPages.instructions`), read it with `get_instructions`, every piece until `content_page.cursor` is empty, and keep its ETag. If it does not exist, the plan will not write it: say that a person creates it in the app, or that it stays out of this setup. Do not rebuild what is already there.
+Call `doctor`, then `capabilities` with `sections` `["capabilities", "powers"]`. Pick the workspace with the user and keep its `workspace_id` for every call below. Call `get_workspace_tree`; while a `paging.<kind>.nextCursor` is set, call again with that `kind` and `cursor`. If `doctor` shows ACTVOX.md (`standingPages.instructions`), read it with `get_instructions`, every piece until `content_page.cursor` is empty, and keep its ETag. If it does not exist, the plan will not write it: say that a person creates it in the app, or that it stays out of this setup. Do not rebuild what is already there.
 
 ## 2. Interview
 
