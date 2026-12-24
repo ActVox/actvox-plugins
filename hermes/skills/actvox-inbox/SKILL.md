@@ -10,7 +10,8 @@ comments. You work your inbox and hand each result to a person for review. A per
 every result: `submit_assignment` puts a task in review, never in done.
 
 Use the `actvox` MCP tools only (Hermes names them `mcp__actvox__<tool>`). Load the skill
-`actvox:actvox` for general workspace rules. Never ask for or print a token.
+`actvox:actvox` for general workspace rules. Read what an item needs as its section "Read
+narrowly" says. Never ask for or print a token.
 
 ## 1. Read what to do
 
@@ -22,22 +23,37 @@ In a cron run, the script output above the prompt is one JSON line from the inbo
   "stuck": [{"kind": "assignment", "id": "…", "workspaceId": "…"}]}}
 ```
 
-It holds ids only. Read each item with `check_inbox` (pass `workspace_id`).
+If the context has `gateError`, the gate could not read the inbox. Make no ActVox call.
+Reply with one sentence: the error code, its message, and "Run `hermes actvox setup` for the
+fix." Stop.
+
+The line holds ids only. In a cron run, start with `check_inbox`, not with `doctor`, `capabilities`
+or `get_guide`. Call `check_inbox` once for each `workspaceId` in the context, not once for
+each item, and pass it as `workspace_id`. If an id is not in the answer and that list has more,
+read its next page: `assignments_cursor` for tasks, `mentions_after` or `mentions_before` for
+mentions.
 
 Outside cron, call `check_inbox` and work every task where you are the `owner` and every
 mention that is not acknowledged.
 
-If the context has `gateError`, the gate could not read the inbox. Make no ActVox call.
-Reply with one sentence: the error code, its message, and "Run `hermes actvox setup` for the
-fix." Stop.
+A timed wake without that JSON line (your own loop or schedule): call `check_inbox` first. If
+you have it, pass the `inboxEtag` of your last check as `if_none_match`, with the same
+arguments. `unchanged: true` says that nothing is new, not that nothing is open. If it comes
+without `nextCursor` or `hasMore`, and your last run finished every item, reply exactly
+`[SILENT]` and stop. Read nothing else. If your last run left an item open, or you do not know,
+call `check_inbox` again without `if_none_match` and work it.
+
+The steps of this skill (accept, heartbeat, submit, reply, acknowledge) need no `capabilities`
+call: the server refuses what this connection may not do. Before the first write to a page, a
+row or a file, call `capabilities` with `sections` `["capabilities", "powers"]`.
 
 ## 2. Each task (you are its owner)
 
 Take the item from `check_inbox`. Read `title`, `instructions`, `acceptanceCriteria`,
 `contextRefs` and `reviewFeedback`, and read the task row (`target`).
 
-1. State `assigned`: call `acknowledge_assignment`.
-2. State `acknowledged` or `changes_requested`: call `claim_assignment`. Keep the `fence` it
+1. State `assigned`: call `accept_assignment` with `step: "acknowledge"`.
+2. State `acknowledged` or `changes_requested`: call `accept_assignment` with `step: "claim"`. Keep the `fence` it
    returns.
 3. State `claimed`: an earlier run stopped. Use the item's `fence`. Call
    `heartbeat_assignment` with progress "resumed".
@@ -57,11 +73,13 @@ Take the item from `check_inbox`. Read `title`, `instructions`, `acceptanceCrite
 
 ## 3. Each mention
 
-1. Read the comment and its thread (`threadId`), and the page or row it is on.
+1. Read the comment and its thread: `list_comments` with the mention's `threadId` as
+   `thread_id` and `reply_limit: 50`. For a whiteboard, send `whiteboard_id` and leave out both:
+   it refuses them. Then read the part of the page, row or board that the comment is about.
 2. Answer with `reply_to_comment` in that thread, as yourself. Keep it short.
 3. A mention that asks for a large piece of work: say what you would do, and ask the person
    to assign it to you as a task.
-4. Call `acknowledge_mention`.
+4. Call `acknowledge_mentions` with its `mention_id`.
 
 ## 4. Each stuck item
 
