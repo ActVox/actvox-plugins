@@ -7,7 +7,7 @@ description: Use when the user wants an interactive chart, calculator, dashboard
 
 ## Steps
 
-1. Call `doctor` and `capabilities`. Keep the `workspace_id`.
+1. Call `doctor`, then `capabilities` with `sections` `["powers"]` and `ids` `["create_artifact", "patch_artifact"]`. Keep the `workspace_id`.
 2. If DESIGN.md exists, read it with `get_design` and use its colors and fonts.
 3. Build one `interactive_html` block:
    - an HTML fragment, self-contained: no network calls, no external scripts or fonts;
