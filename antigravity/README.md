@@ -29,7 +29,7 @@ Run the install command again. Remove with `agy plugin uninstall actvox`.
 
 ## What the agent is told
 
-`skills/actvox/SKILL.md` tells the agent to call `doctor` and `capabilities` first, then `get_guide` for the workspace-operator and HTML-artifact guides that the server provides. It does not copy those guides, so the instructions stay current.
+`skills/actvox/SKILL.md` tells the agent to call `doctor` first and to use the smallest read that answers a question. Before the first write, the agent calls `capabilities` for the two sections it needs, then `get_guide` for the workspace-operator and HTML-artifact guides that the deployment serves. The plugin does not vendor those guides, so the instructions stay the ones this deployment ships.
 
 ## Check
 

@@ -5,7 +5,7 @@ argument-hint: "[workspace name]"
 
 # ActVox inbox
 
-1. Call the `actvox` MCP tool `check_inbox`. If the user named a workspace in `$ARGUMENTS`, pass its `workspace_id` (`capabilities` lists them under `connection.workspaces`).
+1. Call the `actvox` MCP tool `check_inbox`. If the user named a workspace in `$ARGUMENTS`, pass its `workspace_id` (`doctor` lists them under `connection.workspaces`).
 2. Read the rest of the inbox:
    - `nextCursor` set: call again with `cursor` for the workspaces that were left out;
    - in one workspace, an assignments cursor set: call again with that `workspace_id` and `assignments_cursor`;

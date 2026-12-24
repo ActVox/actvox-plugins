@@ -1,12 +1,12 @@
 {
   "name": "actvox",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Connect Gemini CLI to an ActVox workspace. Read and update shared pages, databases, comments and tasks with the access you approve.",
   "mcpServers": {
     "actvox": {
       "httpUrl": "https://api.actvox.com/mcp",
       "headers": {
-        "X-ActVox-Client": "actvox-plugin-gemini/1.1.0"
+        "X-ActVox-Client": "actvox-plugin-gemini/1.1.1"
       }
     }
   },
