@@ -11,7 +11,7 @@
     {
       "name": "actvox",
       "source": "cursor",
-      "description": "Connect Cursor to an ActVox workspace. Read and update shared pages, tables, comments, and tasks with the permissions on your workspace API key.",
+      "description": "Connect Cursor to an ActVox workspace. Sign in with your ActVox account, then read and update shared pages, tables, comments, and tasks with the permissions you approve.",
       "homepage": "https://actvox.com",
       "license": "MIT",
       "keywords": ["actvox", "workspace", "mcp", "pages", "tasks"]
