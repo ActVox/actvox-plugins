@@ -1,6 +1,6 @@
 ---
 name: actvox-document
-description: Use when the user wants a brief, memo, report, plan, PRD, meeting summary or research document saved as an ActVox page. Researches, structures, writes the page through the actvox MCP server and reads it back.
+description: "Write a report, guide, brief, memo, plan, PRD, meeting summary or research document and save it as an ActVox page with a link. Use when the user asks for a text that other people with access to the workspace will open or that must stay after this chat. Researches, structures, writes the page through the ActVox connector and reads it back. Not for a text that the user wants only in the chat."
 ---
 
 # ActVox document

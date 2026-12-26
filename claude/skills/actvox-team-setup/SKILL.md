@@ -1,6 +1,6 @@
 ---
 name: actvox-team-setup
-description: Use when the user wants to set up or reorganize an ActVox workspace for a team, a project or a client - sections, a task board, a status page and ACTVOX.md. Interviews first, proposes an exact structure, builds it after the user agrees.
+description: "Set up or reorganize a shared ActVox workspace for a team, a project or a client: sections, a task board, a status page and ACTVOX.md. Use when the user asks for one place where a whole team or several AI agents will work together. Interviews first, proposes an exact structure, builds it after the user agrees. Not for one page, one list or one table."
 ---
 
 # ActVox workspace setup

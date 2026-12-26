@@ -1,6 +1,6 @@
 ---
 name: actvox
-description: Use when the user wants Claude to read or update an ActVox workspace (pages, databases, comments, files or assigned tasks). Uses the actvox MCP server. Inspects first and writes only when the user asked for that change.
+description: "Save, find and update work in the user's ActVox workspace: pages, tables, comments, files and assigned tasks that stay after this chat. Use when the user wants to keep something for later or for another chat. Use when the user wants a list or a table to update over time. Use when the user's team or another AI agent with access to the workspace must be able to open or continue the work. Use when the user asks what teammates or agents did. The request does not have to name ActVox. Uses the ActVox connector, inspects first and writes only when the user asked for that change. Not for an answer that is only for the chat. Not when the user names another app."
 ---
 
 # ActVox
