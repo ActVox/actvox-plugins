@@ -1,6 +1,6 @@
 ---
 name: actvox-html-page
-description: Use when the user wants an interactive chart, calculator, dashboard, comparison or other HTML block on an ActVox page. Builds one self-contained interactive_html block and checks that it renders.
+description: "Build one self-contained interactive_html block on an ActVox page, for example a chart, calculator, dashboard or comparison, and check that it renders. Use when the user asks for something to click, filter or calculate with that other people with access to the workspace will open or that must stay after this chat. Not for a simple table or a chart that the user wants only in the chat."
 ---
 
 # ActVox interactive HTML
